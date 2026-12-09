@@ -13,5 +13,6 @@ window.UNIPOP_MODULES = [
   { id: 'go', name: 'GO', description: 'Orientation et informations pratiques', icon: 'go', accent: '#2D7D6E', url: null, enabled: true, verified: false, planned: false, sort_order: 30 },
   { id: 'boost', name: 'BOOST', description: 'Promotion et suivi des inscriptions', icon: 'boost', accent: '#9A6A2A', url: null, enabled: true, verified: false, planned: false, sort_order: 40 },
   { id: 'inventory', name: 'INVENTORY', description: 'Gestion du matériel et du stock', icon: 'inventory', accent: '#4D6B80', url: null, enabled: true, verified: false, planned: false, sort_order: 50 },
+  { id: 'local', name: 'LOCAL', description: 'Gestion des locaux', icon: 'local', accent: '#70649A', url: 'https://letzbug.github.io/unipop_local/', enabled: true, verified: true, planned: false, sort_order: 70 },
   { id: 'studio', name: 'STUDIO', description: 'Communication et création', icon: 'studio', accent: '#8C4F6B', url: null, enabled: true, verified: false, planned: false, sort_order: 60 },
 ];

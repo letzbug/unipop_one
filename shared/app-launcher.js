@@ -23,6 +23,7 @@
     go: '<path d="M10 17.5s5.5-5 5.5-9a5.5 5.5 0 0 0-11 0c0 4 5.5 9 5.5 9z"/><circle cx="10" cy="8.5" r="2"/>',
     boost: '<path d="M3.5 3.5v13h13M6.5 13l3-3.5 2.5 2 4-5.5"/>',
     inventory: '<path d="m10 3 6.5 3.5v7L10 17l-6.5-3.5v-7zM3.5 6.5 10 10l6.5-3.5M10 10v7"/>',
+    local: '<path d="M3 17h14M4 17V7l6-4 6 4v10M8 17v-5h4v5M7 8h1M12 8h1"/>',
     studio: '<rect x="3.5" y="3.5" width="13" height="13" rx="1"/><circle cx="13" cy="7" r="1.5"/><path d="m3.5 14 4-4 3.5 3.5 2-2 3.5 3.5"/>',
   };
   const svg = (name, size) => `<svg viewBox="0 0 20 20" width="${size || 20}" height="${size || 20}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.apps}</svg>`;

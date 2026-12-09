@@ -69,6 +69,9 @@ body.leaving .stage { opacity: 0; filter: blur(2px); }
 .today .facts b { color: var(--text-2); font-weight: 500; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
+/* LOCAL joins the existing responsive grid. */
+.art .h-local-door { transform-origin: left center; transition: transform .55s var(--ease); }
+.app:hover .art .h-local-door, .app:focus-visible .art .h-local-door, .app.hot .art .h-local-door { transform: scaleX(.24); }
 /* ---------- application plates ---------- */
 .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; align-content: start; padding-bottom: 28px; }
 .app {
@@ -236,3 +239,5 @@ dialog.one-dialog { font-family: 'UniPop Fira', var(--font); }
   .art [class*="h-"], .art .b, .art .sw { animation: none !important; transition: none !important; }
   body.leaving .stage { opacity: 1; filter: none; }
 }
+
+@media (min-width: 1200px) { .apps:has(> .app:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

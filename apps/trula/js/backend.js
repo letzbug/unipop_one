@@ -286,6 +286,9 @@
       this.need(['administrateur']);
       const s = this.st.state;
       if (!s.modules || !s.modules.length) s.modules = clone((root.UNIPOP_MODULES || []).filter((m) => !m.portal)).map((m) => Object.assign(m, { version: 1 }));
+      // New modules can be added to an existing demo registry without resetting saved URLs.
+      const def = (root.UNIPOP_MODULES || []).find((x) => x.id === rec.id && !x.portal);
+      if (def && !s.modules.some((x) => x.id === rec.id)) s.modules.push(Object.assign(clone(def), { version: 1 }));
       const m = s.modules.find((x) => x.id === rec.id);
       if (!m || m.version !== version) throw err('conflict', 'conflict');
       if (rec.url && !UP.util.isSafeAppUrl(rec.url)) throw Object.assign(err('23514', 'url'), { detail: 'Adresse https:// ou chemin relatif uniquement.' });

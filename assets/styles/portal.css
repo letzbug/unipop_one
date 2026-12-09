@@ -1,0 +1,238 @@
+/* UniPop ONE portal — "le fil UniPop".
+   Navy stage, turquoise light. The sigle's bar continues as one line that connects every application.
+   Modules are drawn as technical plates: inked when configured, blueprint while still to configure. */
+body.portal {
+  --stage-top: #0D1C55; --stage-bottom: #091440;
+  --ink: rgba(214, 238, 239, .92); --ink2: rgba(196, 226, 228, .34); --soft: rgba(196, 226, 228, .07);
+  --text: #EEF5F6; --text-2: #A9C6CE; --text-3: #7F9FAE; --line: #8ED6D2; --hair: rgba(182, 222, 223, .13);
+  --plate: #0A1747; --tile: rgba(255, 255, 255, .035);
+  --intro: 1; /* scales the opening sequence; 0.3 on repeat visits in the same session */
+  margin: 0; min-height: 100vh; color: var(--text); background: var(--stage-bottom);
+  font-family: 'UniPop Fira', var(--font); font-feature-settings: "tnum" 1, "lnum" 1;
+}
+html.intro-short body.portal { --intro: .3; }
+body.portal ::selection { background: var(--turq); color: var(--navy); }
+body.portal :focus-visible { box-shadow: none; outline: 2px solid var(--turq); outline-offset: 3px; border-radius: 6px; }
+
+.stage {
+  position: relative; min-height: 100vh; display: grid; grid-template-rows: auto auto 1fr auto; overflow: hidden;
+  padding: 0 clamp(20px, 5.5vw, 96px);
+  background:
+    radial-gradient(1100px 560px at 6% -8%, rgba(182, 222, 223, .11), transparent 62%),
+    radial-gradient(900px 600px at 100% 110%, rgba(13, 28, 85, .9), transparent 70%),
+    linear-gradient(180deg, var(--stage-top) 0%, #0B1850 55%, var(--stage-bottom) 100%);
+  transition: opacity .24s var(--ease), filter .24s var(--ease);
+}
+.stage > * { width: 100%; max-width: 1340px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; }
+body.leaving .stage { opacity: 0; filter: blur(2px); }
+
+/* ---------- the line ---------- */
+.fil { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 0; pointer-events: none; overflow: visible; }
+.fil path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fil-base path { stroke: rgba(142, 214, 210, .34); stroke-width: 1.6; stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+  animation: fil-draw calc(var(--dur) * var(--k, 1) * 1s) linear calc((.45 + var(--at)) * var(--k, 1) * 1s) forwards; }
+.fil.settled .fil-base path { animation: none; stroke-dashoffset: 0; }
+.fil-tile { stroke: var(--line); stroke-width: 2; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(142, 214, 210, .55)); transition: stroke-dashoffset .6s var(--ease), opacity .25s var(--ease); }
+.fil-tile.lit { stroke-dashoffset: 0; opacity: 1; }
+@keyframes fil-draw { to { stroke-dashoffset: 0; } }
+
+/* ---------- brand row ---------- */
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(22px, 4vh, 40px) 0 0; }
+.brand { display: flex; align-items: center; gap: 18px; color: inherit; text-decoration: none; }
+.sigle { display: block; width: 80px; height: 59px; }
+.sigle img { display: block; width: 100%; height: 100%; clip-path: inset(0 100% 0 0); animation: sigle-in calc(.7s * var(--intro)) cubic-bezier(.6, 0, .2, 1) forwards; }
+@keyframes sigle-in { to { clip-path: inset(0 0 0 0); } }
+.brand-text { display: grid; gap: 4px; opacity: 0; transform: translateY(6px); animation: rise calc(.6s * var(--intro)) var(--ease) calc(.25s * var(--intro)) forwards; }
+.wordmark { font-size: 34px; line-height: 1; font-weight: 600; letter-spacing: -.012em; color: #fff; }
+.wordmark span { font-weight: 300; letter-spacing: .2em; color: var(--turq); margin-left: .12em; }
+.slogan { font-size: 15px; font-weight: 300; color: var(--text-2); letter-spacing: .01em; }
+.tools { display: flex; align-items: center; gap: 10px; opacity: 0; animation: rise calc(.6s * var(--intro)) var(--ease) calc(.35s * var(--intro)) forwards; }
+.tools unipop-launcher { color: var(--text); }
+.tool-btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--hair); background: rgba(255, 255, 255, .03);
+  color: var(--text-2); font: 400 13px 'UniPop Fira', var(--font); cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.tool-btn:hover { color: var(--text); border-color: rgba(182, 222, 223, .35); background: rgba(255, 255, 255, .06); }
+.tool-btn svg { width: 16px; height: 16px; }
+.mode-pill { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 14px; font-size: 12.5px; color: #F3D9A6;
+  border: 1px solid rgba(232, 181, 102, .45); background: rgba(232, 181, 102, .08); }
+.mode-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #E8B566; }
+.who { font-size: 13px; color: var(--text-2); display: inline-flex; gap: 6px; align-items: center; }
+.who svg { width: 16px; height: 16px; }
+
+/* ---------- welcome ---------- */
+.welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: clamp(20px, 4.2vh, 46px) 0 clamp(22px, 3.6vh, 38px);
+  opacity: 0; animation: rise calc(.7s * var(--intro)) var(--ease) calc(.4s * var(--intro)) forwards; }
+.welcome h1 { font-family: inherit; font-size: clamp(34px, 4.2vw, 54px); font-weight: 300; letter-spacing: -.02em; color: #fff; line-height: 1; }
+.today { display: grid; justify-items: end; gap: 6px; text-align: right; }
+.today .date { font-size: 19px; font-weight: 400; color: var(--text); }
+.today .facts { display: flex; gap: 18px; font-size: 13px; color: var(--text-3); }
+.today .facts b { color: var(--text-2); font-weight: 500; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* ---------- application plates ---------- */
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; align-content: start; padding-bottom: 28px; }
+.app {
+  --mx: 50%; --my: 0%;
+  position: relative; display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; text-align: left; font: inherit;
+  background: var(--tile); border: 1px solid var(--hair); border-radius: 12px; padding: 10px; cursor: pointer; isolation: isolate;
+  animation: app-in calc(.7s * var(--intro)) var(--ease) var(--delay, .6s) backwards; /* backwards: hover transforms stay free afterwards */
+  transition: transform .35s var(--ease), border-color .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease);
+}
+@keyframes app-in { from { opacity: 0; transform: translateY(14px); } }
+body.intro-done .app { animation: none; } /* re-renders after the opening (registry, counters) do not replay it */
+.app::before { /* the sigle's flag where the line lands */
+  content: ""; position: absolute; top: -2px; left: 10px; width: 26px; height: 3px; border-radius: 2px; background: var(--line);
+  box-shadow: 0 0 10px rgba(142, 214, 210, .5); transition: width .45s var(--ease), background .3s; }
+.app::after { /* light that follows the cursor */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity .35s var(--ease);
+  background: radial-gradient(280px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+.app:hover, .app:focus-visible, .app.hot { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 42%, transparent); background: rgba(255, 255, 255, .055);
+  box-shadow: 0 24px 50px -28px rgba(3, 8, 30, .95), 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent) inset; }
+.app:hover::before, .app:focus-visible::before, .app.hot::before { width: 92px; }
+.app:hover::after, .app:focus-visible::after, .app.hot::after { opacity: 1; }
+.app:active { transform: translateY(-2px) scale(.992); transition-duration: .12s; }
+.app.launch { transform: translateY(-5px) scale(1.012); border-color: var(--accent); }
+
+.plate { position: relative; height: clamp(146px, calc((100vh - 560px) / 2), 250px); border-radius: 8px; overflow: hidden; background-color: var(--plate);
+  background-image: linear-gradient(rgba(182, 222, 223, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(182, 222, 223, .045) 1px, transparent 1px);
+  background-size: 16px 16px; background-position: -1px -1px; border: 1px solid rgba(182, 222, 223, .08); }
+.plate::before, .plate::after { content: ""; position: absolute; width: 10px; height: 10px; border-color: rgba(182, 222, 223, .35); border-style: solid; }
+.plate::before { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+.plate::after { right: 8px; bottom: 8px; border-width: 0 1px 1px 0; }
+.plate .art { position: absolute; inset: 4% 3%; width: 94%; height: 92%; transition: transform .5s var(--ease); }
+.app:hover .art, .app:focus-visible .art, .app.hot .art { transform: scale(1.025); }
+
+.meta { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 16px 8px 8px; }
+.name { font-size: 17px; font-weight: 600; letter-spacing: .14em; color: #fff; }
+.state { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-2); white-space: nowrap; }
+.led { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--accent); }
+.app.is-ready .led { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); }
+.app.is-ready .state { color: var(--text); }
+.app.is-planned .led { border-style: dotted; border-color: var(--text-3); }
+.app.is-unconfigured .led, .app.is-unverified .led { border-color: #E8B566; }
+.app.is-unsafe .led { border-color: #F0806F; }
+.desc { grid-column: 1 / -1; margin: 0; font-size: 14px; font-weight: 300; color: var(--text-2); }
+.signals { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; min-height: 0; font-size: 12.5px; color: var(--text-3); }
+.signals:empty { display: none; }
+.signals .sig { display: inline-flex; align-items: baseline; gap: 6px; }
+.signals .sig b { font-size: 15px; font-weight: 500; color: var(--text); }
+.signals .sig.alert b { color: #F4A493; }
+.signals .sig.demo { color: #E8C78E; }
+.signals { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--hair); }
+
+/* ---------- drawing language ---------- */
+.art .ln { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.art .ln2 { fill: none; stroke: var(--ink2); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.art .fill-soft { fill: var(--soft); }
+.art .fill-a { fill: var(--accent); stroke: none; }
+.art .fill-a.soft { fill-opacity: .5; }
+.art .fill-a.hl { fill-opacity: .13; }
+.art .stroke-a { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.art .strong { stroke-width: 2.4; }
+.art .dash { stroke-dasharray: 3 4; }
+.art .dotted { stroke-dasharray: .1 7; stroke-width: 3.2; }
+.art .label, .art .label-a { font: 600 11px 'UniPop Fira', var(--font); letter-spacing: .04em; }
+.art .label { fill: var(--ink2); }
+.art .label-a { fill: var(--accent); }
+.art .dot-w, .art .fill-w { fill: #EAF6F6; }
+.art .fill-n { fill: var(--plate); }
+.art .dot-line { fill: none; stroke: var(--plate); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+.art .sw { stroke: var(--plate); stroke-width: 1.5; }
+.art .sw.s1 { fill: color-mix(in srgb, var(--accent) 70%, #fff); }
+.art .sw.s2 { fill: var(--turq); }
+.art .sw.s3 { fill: var(--accent); }
+
+/* Blueprint: a module that is not configured yet is shown as a drawing, not as a disabled grey box. */
+.app.draft .art .fill-a, .app.draft .art .sw { fill: transparent; stroke: var(--accent); stroke-width: 1.3; stroke-dasharray: 3 3; stroke-opacity: .7; }
+.app.draft .art .fill-a.hl { stroke: none; }
+.app.draft .art .stroke-a { stroke-dasharray: 4 4; stroke-opacity: .85; }
+.app.draft .art .fill-w, .app.draft .art .dot-w { fill: transparent; stroke: var(--ink); stroke-width: 1.2; }
+.app.draft .name { color: var(--text); }
+
+/* ---------- hover details (play once, never loop) ---------- */
+.art [class*="h-"], .art .b, .art .sw { transform-box: fill-box; }
+.art .h-bell, .art .h-needle { transform-box: view-box; } /* their pivots are given in drawing coordinates */
+/* TRULA: the last task gets checked, the reminder bell rings once */
+.art .h-check { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .45s var(--ease) .1s; }
+.app:hover .art .h-check, .app:focus-visible .art .h-check, .app.hot .art .h-check { stroke-dashoffset: 0; }
+.app:hover .art .h-bell, .app:focus-visible .art .h-bell, .app.hot .art .h-bell { animation: bell .9s var(--ease) 1; }
+@keyframes bell { 0% { transform: rotate(0); } 18% { transform: rotate(13deg); } 38% { transform: rotate(-9deg); } 58% { transform: rotate(5deg); } 78% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+/* COMMAND: planned blocks extend, "today" moves on */
+.art .h-bar { transform-origin: 0 50%; transform: scaleX(.8); transition: transform .55s var(--ease); }
+.art .h-bar.b2 { transition-delay: .05s; } .art .h-bar.b3 { transition-delay: .1s; } .art .h-bar.b4 { transition-delay: .15s; }
+.app:hover .art .h-bar, .app:focus-visible .art .h-bar, .app.hot .art .h-bar { transform: scaleX(1); }
+.art .h-today { transition: transform .6s var(--ease) .1s; }
+.app:hover .art .h-today, .app:focus-visible .art .h-today, .app.hot .art .h-today { transform: translateX(35.4px); }
+/* GO: the route is walked, the pin lands, the compass turns towards it */
+.app:hover .art .h-path, .app:focus-visible .art .h-path, .app.hot .art .h-path { animation: walk 1.1s var(--ease) 1; }
+@keyframes walk { from { stroke-dashoffset: 42; } to { stroke-dashoffset: 0; } }
+.app:hover .art .h-pin, .app:focus-visible .art .h-pin, .app.hot .art .h-pin { animation: land .7s var(--ease) .25s 1 both; }
+@keyframes land { from { transform: translateY(-11px); opacity: .2; } to { transform: none; opacity: 1; } }
+.art .h-needle { transition: transform .8s var(--ease); }
+.app:hover .art .h-needle, .app:focus-visible .art .h-needle, .app.hot .art .h-needle { transform: rotate(-38deg); }
+/* BOOST: bars grow, the trend is drawn, the megaphone speaks */
+.art .h-bars .b { transform-origin: 50% 100%; transform: scaleY(.84); transition: transform .6s var(--ease); }
+.art .h-bars .b:nth-child(2) { transition-delay: .04s; } .art .h-bars .b:nth-child(3) { transition-delay: .08s; } .art .h-bars .b:nth-child(4) { transition-delay: .12s; } .art .h-bars .b:nth-child(5) { transition-delay: .16s; }
+.app:hover .art .h-bars .b, .app:focus-visible .art .h-bars .b, .app.hot .art .h-bars .b { transform: scaleY(1); }
+.art .h-trend { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.app:hover .art .h-trend, .app:focus-visible .art .h-trend, .app.hot .art .h-trend { animation: draw .9s var(--ease) .1s 1 both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.art .h-mega .w1, .art .h-mega .w2 { opacity: .35; transition: opacity .3s; }
+.app:hover .art .h-mega .w1, .app:focus-visible .art .h-mega .w1, .app.hot .art .h-mega .w1 { opacity: 1; transition-delay: .15s; }
+.app:hover .art .h-mega .w2, .app:focus-visible .art .h-mega .w2, .app.hot .art .h-mega .w2 { opacity: 1; transition-delay: .3s; }
+/* INVENTORY: an item comes out of the shelf, the label is scanned */
+.art .h-box { transition: transform .55s var(--ease); }
+.app:hover .art .h-box, .app:focus-visible .art .h-box, .app.hot .art .h-box { transform: translateX(16px); }
+.art .h-scan { opacity: 0; }
+.app:hover .art .h-scan, .app:focus-visible .art .h-scan, .app.hot .art .h-scan { animation: scan 1s var(--ease) .2s 1; }
+@keyframes scan { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(26px); } }
+/* STUDIO: the curve is drawn, handles appear, swatches fan out */
+.art .h-curve { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.app:hover .art .h-curve, .app:focus-visible .art .h-curve, .app.hot .art .h-curve { animation: draw 1s var(--ease) 1 both; }
+.art .h-handles { opacity: .55; transition: opacity .4s; }
+.app:hover .art .h-handles, .app:focus-visible .art .h-handles, .app.hot .art .h-handles { opacity: 1; }
+.art .sw { transform-origin: 20% 92%; transition: transform .6s var(--ease); }
+.app:hover .art .sw.s1, .app:focus-visible .art .sw.s1, .app.hot .art .sw.s1 { transform: rotate(-16deg); }
+.app:hover .art .sw.s2, .app:focus-visible .art .sw.s2, .app.hot .art .sw.s2 { transform: rotate(-6deg); }
+.app:hover .art .sw.s3, .app:focus-visible .art .sw.s3, .app.hot .art .sw.s3 { transform: rotate(5deg); }
+
+/* ---------- footer ---------- */
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 16px 0 20px; border-top: 1px solid var(--hair); font-size: 12px; color: var(--text-3);
+  opacity: 0; animation: rise .6s var(--ease) calc(1.2s * var(--intro)) forwards; }
+.foot .signature { color: #C9DFE3; font-size: 12px; }
+
+/* registry dialog keeps the light TRULA style */
+.registry-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.registry-table th, .registry-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.registry-table th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.registry-table code { font-size: 12px; word-break: break-all; }
+dialog.one-dialog { font-family: 'UniPop Fira', var(--font); }
+
+/* ---------- responsive ---------- */
+@media (max-height: 820px) and (min-width: 721px) {
+  .brand-row { padding-top: 18px; }
+  .welcome { padding: 14px 0 20px; }
+  .welcome h1 { font-size: 40px; }
+  .apps { gap: 30px 24px; }
+}
+@media (max-width: 1100px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .stage { padding: 0 18px 0 30px; }
+  .brand-row { flex-wrap: wrap; }
+  .sigle { width: 58px; height: 43px; }
+  .wordmark { font-size: 26px; }
+  .tools .who, .tools .tool-btn span { display: none; }
+  .welcome { flex-direction: column; align-items: flex-start; }
+  .today { justify-items: start; text-align: left; }
+  .apps { grid-template-columns: 1fr; gap: 30px; }
+  .plate { height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sigle img { clip-path: none; animation: none; }
+  .brand-text, .tools, .welcome, .foot, .app { opacity: 1; transform: none; animation: none; }
+  .fil-base path { animation: none; stroke-dashoffset: 0; }
+  .fil-tile { transition: opacity .01s; }
+  .app, .art, .app::before { transition: none; }
+  .art [class*="h-"], .art .b, .art .sw { animation: none !important; transition: none !important; }
+  body.leaving .stage { opacity: 1; filter: none; }
+}

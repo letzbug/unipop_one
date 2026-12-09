@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0D1C55">
+<title>UniPop ONE</title>
+<link rel="icon" href="assets/logo/unipop-sigle.png">
+<link rel="stylesheet" href="assets/styles/one.css">
+<link rel="stylesheet" href="assets/fonts/portal-fonts.css">
+<link rel="stylesheet" href="assets/styles/portal.css">
+<script>try { if (sessionStorage.getItem('unipop-one.intro')) document.documentElement.classList.add('intro-short'); } catch (e) { /* storage unavailable: full intro */ }</script>
+</head>
+<body class="portal">
+<div class="stage" id="stage">
+  <svg class="fil" id="fil" aria-hidden="true" focusable="false"><g class="fil-base" id="filBase"></g><g id="filTiles"></g></svg>
+
+  <header class="brand-row">
+    <a class="brand" href="./index.html" aria-label="UniPop ONE — accueil">
+      <span class="sigle" id="sigle"><img src="assets/logo/unipop-sigle.png" alt="UniPop" width="236" height="173"></span>
+      <span class="brand-text">
+        <span class="wordmark">UniPop <span>ONE</span></span>
+        <span class="slogan">Un seul espace. Tous vos outils.</span>
+      </span>
+    </a>
+    <div class="tools">
+      <span class="mode-pill" id="modePill" hidden></span>
+      <span class="who" id="who"></span>
+      <button class="tool-btn" id="registryBtn" type="button" title="Registre des modules"></button>
+      <unipop-launcher current="one"></unipop-launcher>
+    </div>
+  </header>
+
+  <section class="welcome" aria-label="Aujourd’hui">
+    <h1 id="greeting">Votre espace de travail.</h1>
+    <div class="today" id="today"></div>
+  </section>
+
+  <main class="apps" id="apps" aria-label="Applications UniPop"></main>
+
+  <footer class="foot">
+    <span id="version">UniPop ONE</span>
+    <span class="foot-note">Chaque application garde ses propres accès.</span>
+    <span class="signature">Built by Frank G – Certified IBM AI Developer</span>
+  </footer>
+</div>
+
+<script src="config/unipop-config.js"></script>
+<script src="config/modules.js"></script>
+<script src="shared/icons.js"></script>
+<script src="shared/util.js"></script>
+<script src="shared/registry.js"></script>
+<script src="shared/supabase-lite.js"></script>
+<script src="shared/app-launcher.js"></script>
+<script src="shared/build-info.js" onerror="this.remove()"></script>
+<script src="shared/portal-art.js"></script>
+<script src="shared/portal.js"></script>
+</body>
+</html>

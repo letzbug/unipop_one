@@ -291,3 +291,26 @@ table.grid td.center, table.grid th.center { text-align: center; }
   .task-list li { grid-template-columns: 1fr auto; }
   .task-list li > :first-child { grid-column: 1 / -1; }
 }
+/* Fix production layout without demo banner */
+body.trula:not(.has-demo) {
+    grid-template-rows: 0px 48px minmax(0, 1fr);
+}
+
+body.trula:not(.has-demo) .topbar {
+    grid-row: 2;
+}
+
+body.trula:not(.has-demo) .sidebar,
+body.trula:not(.has-demo) .main {
+    grid-row: 3;
+}
+
+@media (max-width: 860px) {
+    body.trula:not(.has-demo) {
+        grid-template-rows: 0px 48px auto minmax(0, 1fr);
+    }
+
+    body.trula:not(.has-demo) .main {
+        grid-row: 4;
+    }
+}

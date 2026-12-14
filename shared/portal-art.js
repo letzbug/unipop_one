@@ -120,6 +120,23 @@
       <path class="stroke-a h-check" pathLength="1" d="M260 105l7 6 15-15"/>
       <path class="ln2" d="M44 154v5M224 154v5M44 157h180"/>`,
 
+    newsletter: `
+      <rect class="ln" x="48" y="24" width="148" height="132" rx="5"/>
+      <path class="ln2" d="M48 45h148"/>
+      <rect class="ln2 fill-soft" x="61" y="32" width="55" height="5" rx="2.5"/>
+      <rect class="fill-a soft" x="61" y="57" width="53" height="39" rx="3"/>
+      <path class="ln" d="M67 89l13-16 12 11 15-19"/>
+      <path class="ln2" d="M125 61h58M125 71h47M125 81h55M61 108h122M61 119h98M61 130h112"/>
+      <rect class="fill-a" x="61" y="139" width="49" height="8" rx="3"/>
+      <path class="ln2 dash" d="M196 94h17"/>
+      <g class="h-box">
+        <rect class="ln fill-n" x="213" y="66" width="75" height="54" rx="5"/>
+        <path class="ln" d="M216 71l34.5 26L285 71M216 115l22-27M285 115l-22-27"/>
+        <circle class="fill-a" cx="279" cy="71" r="5"/>
+      </g>
+      <path class="ln2 dash" d="M218 135h65"/>
+      <path class="stroke-a h-trend" pathLength="1" d="M228 147h48l-8-7m8 7-8 7"/>`,
+
     generic: `
       <rect class="ln" x="96" y="34" width="128" height="112" rx="8"/>
       <path class="ln2" d="M96 72h128M96 108h128M138.7 34v112M181.3 34v112"/>
@@ -133,7 +150,7 @@
   }
 
   /** Dark-stage accent per module (registry colours are tuned for light backgrounds). */
-  const ACCENT = { trula: '#7FD3CF', command: '#93ADF4', go: '#6FCB9E', boost: '#E8B566', inventory: '#A3C2D6', studio: '#E79DB8', local: '#C0B0F0' };
+  const ACCENT = { trula: '#7FD3CF', command: '#93ADF4', go: '#6FCB9E', boost: '#E8B566', inventory: '#A3C2D6', studio: '#E79DB8', local: '#C0B0F0', newsletter: '#83D6F0' };
   function accent(m) {
     if (ACCENT[m.id]) return ACCENT[m.id];
     const hex = /^#([0-9a-f]{6})$/i.exec(m.accent || '');

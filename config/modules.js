@@ -8,4 +8,5 @@ window.UNIPOP_MODULES = [
   { id: 'inventory', name: 'INVENTORY', description: 'Gestion du matériel et du stock', icon: 'inventory', accent: '#4D6B80', url: 'https://letzbug.github.io/inventory', enabled: true, verified: true, planned: false, sort_order: 50 },
   { id: 'local', name: 'LOCAL', description: 'Gestion des écrans d’affichage', icon: 'local', accent: '#70649A', url: 'https://letzbug.github.io/unipop_local/', enabled: true, verified: true, planned: false, sort_order: 70 },
   { id: 'studio', name: 'STUDIO', description: 'Communication et création', icon: 'studio', accent: '#8C4F6B', url: 'https://letzbug.github.io/visual_studio', enabled: true, verified: true, planned: false, sort_order: 60 },
+  { id: 'newsletter', name: 'NEWSLETTER', description: 'Création et préparation des newsletters', icon: 'newsletter', accent: '#307D99', url: 'https://letzbug.github.io/newsletter/', enabled: true, verified: true, planned: false, sort_order: 80 },
 ];
